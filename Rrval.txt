@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Roaa 💖</title>
+<style>
+body {
+  margin:0;
+  font-family:'Comic Sans MS', cursive;
+  text-align:center;
+  background: linear-gradient(to bottom,#ffdde1,#ee9ca7);
+  overflow:hidden;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+}
+
+h1 {
+  font-size:2em;
+  color:#fff;
+  margin-bottom:20px;
+}
+
+button {
+  padding:15px 30px;
+  font-size:20px;
+  margin:10px;
+  border:none;
+  border-radius:15px;
+  cursor:pointer;
+  transition:0.3s;
+  position:relative;
+}
+
+#yesBtn { background:#ff4d6d; color:white; }
+#noBtn { background:#555; color:white; }
+
+#loveLetter {
+  display:none;
+  position:relative;
+  background:white;
+  color:#ff1493;
+  padding:25px;
+  border-radius:20px;
+  max-width:90%;
+  margin-top:30px;
+  box-shadow:0 0 30px rgba(0,0,0,0.2);
+  font-size:1.2em;
+  animation: fadeIn 1.5s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity:0; transform:scale(0.5);}
+  to { opacity:1; transform:scale(1);}
+}
+
+.emoji-container {
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  overflow:hidden;
+}
+
+.flying-emoji {
+  position:absolute;
+  animation: flyUp linear forwards, bounce 1s ease-in-out infinite alternate;
+}
+
+@keyframes flyUp {
+  0% {transform: translateY(100vh) rotate(0deg); opacity:1;}
+  100% {transform: translateY(-10vh) rotate(360deg); opacity:0;}
+}
+
+@keyframes bounce {
+  from { margin-top:0px; }
+  to { margin-top:-20px; }
+}
+</style>
+</head>
+
+<body>
+
+<h1>Will you be my Valentine, darling? 💖</h1>
+<button id="yesBtn">Yes 💕</button>
+<button id="noBtn">No 😈</button>
+
+<div id="loveLetter">
+  <h2>💌 My Love 💌</h2>
+  <p>
+    I'm sorry I can't give u ur gifts so I'll eat them myself 😈🍫<br>
+    and I'll figure something for the shirts.<br><br>
+    Jk I love you thank u for being by my side ❤️
+  </p>
+  <p>🐱🐱🐱🐱🐱</p>
+</div>
+
+<div class="emoji-container" id="emojiContainer"></div>
+
+<audio id="song" src="https://docs.google.com/uc?export=download&id=1whyVhAqVD0tgbnzj_Lbixy-smlhvoWt2"></audio>
+
+<script>
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const loveLetter = document.getElementById("loveLetter");
+const emojiContainer = document.getElementById("emojiContainer");
+const song = document.getElementById("song");
+const emojis = ["🌹","🌼","🌸","🎉","🎊","✨","🎈","🎀"];
+
+let attempts = 0;
+
+// Make No button impossible to click
+function moveNo() {
+  const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - 20);
+  const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - 20);
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+}
+setInterval(moveNo, 250);
+noBtn.addEventListener("click", (e)=>{
+  e.preventDefault();
+  attempts++;
+  moveNo();
+  growYes();
+  if(attempts === 5) alert("STOP PLAYING ROAA 😭 JUST SAY YES 😈💖");
+});
+noBtn.addEventListener("touchstart", (e)=>{
+  e.preventDefault();
+  attempts++;
+  moveNo();
+  growYes();
+  if(attempts === 5) alert("STOP PLAYING ROAA 😭 JUST SAY YES 😈💖");
+});
+
+function growYes(){
+  let size = parseFloat(window.getComputedStyle(yesBtn).fontSize);
+  yesBtn.style.fontSize = (size + 5) + "px";
+}
+
+// When Yes clicked
+yesBtn.addEventListener("click", ()=>{
+  yesBtn.remove();
+  noBtn.remove();
+
+  loveLetter.style.display="block";
+  launchEmojis();
+
+  // Mobile-friendly audio: must tap to allow playback
+  alert("Tap anywhere on the screen to start the song!");
+  document.body.addEventListener("click", ()=>{
+    song.play();
+    setTimeout(()=>song.pause(),40000); // play 40 seconds
+  }, {once:true});
+});
+
+// Launch emojis
+function launchEmojis() {
+  for(let i=0;i<50;i++){
+    const emoji = document.createElement("div");
+    emoji.classList.add("flying-emoji");
+    emoji.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+    emoji.style.left = Math.random() * 100 + "vw";
+    emoji.style.fontSize = (20 + Math.random() * 30) + "px";
+    emoji.style.animationDuration = (3 + Math.random() * 2) + "s";
+    emojiContainer.appendChild(emoji);
+    setTimeout(()=>emoji.remove(),5000);
+  }
+}
+</script>
+
+</body>
+</html>
